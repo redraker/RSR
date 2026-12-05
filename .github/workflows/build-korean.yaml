@@ -51,4 +51,4 @@ jobs:
           Get-ChildItem -Recurse $pkg | Select-Object FullName
           dotnet tool install -g ilspycmd
           $dll = (Get-ChildItem -Recurse $pkg -Filter RebornMaterial.dll | Select-Object -First 1).FullName
-          ilspycmd -t RebornMaterial.M3Fonts -r "$env:AppData\XIVLauncher\addon\Hooks\dev" $dll
+          ilspycmd -t RebornMaterial.M3 -r "$env:AppData\XIVLauncher\addon\Hooks\dev" $dll
