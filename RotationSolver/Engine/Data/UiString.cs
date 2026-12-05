@@ -744,7 +744,14 @@ namespace RotationSolver.Engine.Data
 		{
 			var name = value.ToString();
 			var descString = value.GetType().GetField(name)?.GetCustomAttribute<DescriptionAttribute>()?.Description ?? name;
-			return chinese ? Translate(value, descString) : descString;
+			if (chinese)
+			{
+				return Translate(value, descString);
+			}
+
+			return UI.MainWindow.KRLanguageClient && KoreanStrings.Enums.TryGetValue(value, out var korean)
+				? korean
+				: descString;
 		}
 
 		private static string Translate(Enum value, string descString)

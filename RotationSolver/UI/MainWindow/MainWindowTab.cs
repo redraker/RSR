@@ -75,6 +75,29 @@ internal static class MainWindowTabExtensions
 		};
 	}
 
+	public static string KRString(this MainWindowTab tab)
+	{
+		return tab switch
+		{
+			MainWindowTab.About => "정보",
+			MainWindowTab.Rotation => "로테이션",
+			MainWindowTab.Main => "메인",
+			MainWindowTab.Job => "직업",
+			MainWindowTab.DutyRotation => "임무 로테이션",
+			MainWindowTab.Actions => "기술",
+			MainWindowTab.List => "목록",
+			MainWindowTab.Basic => "기본",
+			MainWindowTab.UI => "UI",
+			MainWindowTab.Auto => "자동",
+			MainWindowTab.Target => "대상",
+			MainWindowTab.Duty => "임무",
+			MainWindowTab.Extra => "추가 기능",
+			MainWindowTab.Debug => "디버그",
+			MainWindowTab.AutoDuty => "AutoDuty",
+			_ => tab.ToString()
+		};
+	}
+
 	public static string CNString(this MainWindowTab tab)
 	{
 		return tab switch

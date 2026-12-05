@@ -29,6 +29,11 @@ public partial class MainWindow : Window
 
 	public static bool CNLanguageClient => _cnLanguageClient ??= GetClientLanguage() is "Chinese" or "ChineseSimplified";
 
+	private static bool? _krLanguageClient;
+
+	public static bool KRLanguageClient => _krLanguageClient ??=
+		GetClientLanguage() is "Korean" || Svc.PluginInterface.UiLanguage == "ko";
+
 	private static string GetClientLanguage()
 	{
 		return DalamudReflector.TryGetDalamudStartInfo(out var startInfo, Svc.PluginInterface)
@@ -211,22 +216,24 @@ public partial class MainWindow : Window
 
 		using (ImRaii.PushFont(M3.HeadlineSmall))
 		{
-			ImGui.TextUnformatted(CNLanguageClient ? "重置所有插件设置？" : "Reset all plugin settings?");
+			ImGui.TextUnformatted(KRLanguageClient ? "모든 플러그인 설정을 초기화할까요?" : CNLanguageClient ? "重置所有插件设置？" : "Reset all plugin settings?");
 		}
 
 		ImGui.Dummy(new Vector2(0f, M3.Space2));
 
 		using (ImRaii.PushColor(ImGuiCol.Text, M3.Scheme.OnSurfaceVariant))
 		{
-			ImGui.TextWrapped(CNLanguageClient
+			ImGui.TextWrapped(KRLanguageClient
+				? "오래된 기본 설정을 쓰는 RSR에서 문제가 있을 때 권장합니다. 되돌릴 수 없습니다."
+				: CNLanguageClient
 				? "如果你在使用旧版默认配置的 RSR 时遇到问题，通常推荐执行此操作。此操作无法撤销。"
 				: "This is often recommended for users having issues while using an installation of RSR with an outdated default configuration. This cannot be undone.");
 		}
 
 		ImGui.Dummy(new Vector2(0f, M3.Space3));
 
-		var cancelLabel = CNLanguageClient ? "取消" : "Cancel";
-		var resetLabel = CNLanguageClient ? "重置" : "Reset everything";
+		var cancelLabel = KRLanguageClient ? "취소" : CNLanguageClient ? "取消" : "Cancel";
+		var resetLabel = KRLanguageClient ? "전부 초기화" : CNLanguageClient ? "重置" : "Reset everything";
 		var resetWidth = M3Widgets.ButtonWidth(FontAwesomeIcon.TrashAlt, resetLabel);
 		var cancelWidth = M3Widgets.ButtonWidth(FontAwesomeIcon.None, cancelLabel);
 
@@ -288,7 +295,7 @@ public partial class MainWindow : Window
 			return GetDutyRotationTabName();
 		}
 
-		return CNLanguageClient ? _activeTab.CNString() : _activeTab.ToString();
+		return KRLanguageClient ? _activeTab.KRString() : CNLanguageClient ? _activeTab.CNString() : _activeTab.ToString();
 	}
 
 	private void DrawBody(bool expanded)

@@ -108,7 +108,7 @@ public partial class MainWindow
 
 		foreach (var item in _navigableTabs)
 		{
-			var displayName = CNLanguageClient ? item.CNString() : item.ToString();
+			var displayName = KRLanguageClient ? item.KRString() : CNLanguageClient ? item.CNString() : item.ToString();
 
 			if (item == MainWindowTab.Job && Player.Object != null)
 			{
@@ -145,6 +145,19 @@ public partial class MainWindow
 
 	private static string GetDutyRotationTabName()
 	{
+		if (KRLanguageClient)
+		{
+			return true switch
+			{
+				var _ when DataCenter.IsInOccultCrescentOp => $"임무 - {DutyRotation.ActivePhantomJob}",
+				var _ when DataCenter.InVariantDungeon => "임무 - 변형 던전",
+				var _ when DataCenter.IsInBozja => "임무 - 보즈야",
+				var _ when DataCenter.IsInMonsterHunterDuty => "임무 - 몬스터 헌터",
+				var _ when DataCenter.Orbonne => "임무 - 오본느 수도원",
+				_ => "임무",
+			};
+		}
+
 		if (CNLanguageClient)
 		{
 			return true switch
@@ -565,7 +578,7 @@ public partial class MainWindow
 		if (copy)
 		{
 			ImGui.SetClipboardText(BuildDiagnosticInfo(out _));
-			M3Snackbar.Show(CNLanguageClient ? "诊断信息已复制到剪贴板" : "Diagnostic info copied to clipboard");
+			M3Snackbar.Show(KRLanguageClient ? "진단 정보를 클립보드에 복사했습니다" : CNLanguageClient ? "诊断信息已复制到剪贴板" : "Diagnostic info copied to clipboard");
 		}
 
 		if (OtherConfiguration.RotationSolverRecord.TicTacToeWinStar == true)

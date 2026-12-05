@@ -95,6 +95,52 @@ public partial class MainWindow
 		"You can remove some self-buffs with “/statusoff <Name>” (e.g., Peloton) when needed.",
 		"RSR works best with Legacy Type movement settings."
 	];
+	private static readonly string[] _baseUsageHintsKR =
+	[
+		"기술, 설정, 토글을 우클릭하면 매크로 채팅 명령을 보거나 복사할 수 있습니다.",
+		"/rotation 대신 짧은 별칭 /rsr을 쓸 수 있습니다.",
+		"/rotation Auto, /rotation Manual, /rotation Off로 모드를 빠르게 바꾸세요.",
+		"왼쪽 위 검색창으로 설정에 바로 이동할 수 있습니다.",
+		"검색 결과의 외부 링크 아이콘을 클릭하면 해당 메뉴로 이동합니다.",
+		"설정 이름을 우클릭하면 바로 쓸 수 있는 /rotation Settings 명령이 복사됩니다.",
+		"기술 탭: 기술 아이콘을 클릭해 설정, 켜기/끄기, 단축키 지정을 하세요.",
+		"기술: 'Show on CD Window'를 켜면 재사용 대기시간 오버레이에 표시됩니다.",
+		"기술: 'Intercepted'를 켜면 직접 예약한 기술을 RSR이 사용합니다(PvE 전용).",
+		"UI > 정보: 서버 정보 표시줄 상태, 알림, 업데이트 팝업, 이 도움말을 켤 수 있습니다.",
+		"UI > UI 사용자 설정: 강조 색, 글자 크기, 요소 크기, 여백을 바꿀 수 있습니다.",
+		"UI > 창: 상태, 제어, 다음 기술, 가로챈 기술, 기술 타임라인 창을 켤 수 있습니다.",
+		"UI > 창: 다음 기술 창과 가로챈 기술 창을 클릭 통과로 만들거나 위치를 고정할 수 있습니다.",
+		"임무 중이나 적이 있을 때만 창 표시: UI > 창 > Only show RSR windows in duties or near enemies.",
+		"목록 탭: 해제, 우선 상태, 넉백, 무적, 시전 금지 목록을 관리하세요.",
+		"목록 탭: 'Reset and Update'로 기본 목록을 빠르게 복원할 수 있습니다.",
+		"상태 효과 목록: '+'를 눌러 이름이나 ID로 검색하세요. 유사 검색을 지원합니다.",
+		"상태 효과 목록: 아이콘을 우클릭하면 제거됩니다. 팝업에서는 Delete 키도 됩니다.",
+		"대상 탭: 대상 선택, 시야각, 교전 방식, 나무인형/보스 처리를 조정하세요.",
+		"대상 탭: 자동 대상 지정 지연과 이동 기술의 대상 지정을 설정하세요.",
+		"채팅으로 대상 지정 방식 관리: /rotation Settings TargetingTypes add|remove <Type>.",
+		"자동 > 기술 사용: oGCD 허용 여부, 광역 방식, 차단, True North를 설정하세요.",
+		"자동 > 아이템 사용: 강화약, HP/MP 물약, 피닉스의 꼬리를 설정하세요.",
+		"자동 > 기술 가로채기: 직접 누른 기술 중 RSR이 예약할 것을 고르세요.",
+		"자동 > 회복: 기준값과 힐러가 아닌 직업의 회복 방식을 조정하세요.",
+		"힐러: 자동 > 부활에서 부활/신속한 마법과 우선순위를 설정하세요.",
+		"설치형 장판: 자동 > 회복에서 이로운 장판을 똑똑하게 배치하는 옵션을 찾을 수 있습니다.",
+		"기본 > 타이밍: Action ahead와 최소 갱신 간격으로 성능과 위빙의 균형을 맞추세요.",
+		"기본 > 명령어: /rotation Auto와 Manual을 토글로 만들고 /rotation Cycle 동작을 설정하세요.",
+		"자동 > 자동 전환: 카운트다운, 전투불능, 지역 이동 등에 따른 자동 켜기/끄기를 설정하세요.",
+		"연습 모드는 다음 기술을 강조합니다. 색상은 UI > 단축바에서 바꿉니다.",
+		"직업 탭: 해당 직업일 때 무도가 파트너, 현자 카르디아 대상, 점성술사 카드 우선순위를 편집하세요.",
+		"정보 > 매크로에서 채팅/매크로 명령과 문법을 확인하세요.",
+		"정보 > 링크: 설정 폴더, GitHub, Ko-fi, Discord를 열 수 있습니다.",
+		"추가 기능 > 내부: 설정을 안전하게 백업/복원하세요.",
+		"추가 기능 > 편의 기능: 애니메이션/재사용 대기 지연 제거 같은 선택 기능이 있습니다.",
+		"사이드바 왼쪽 아래의 정육면체 아이콘을 클릭하면 진단 정보가 클립보드에 복사됩니다.",
+		"타임라인 창에서 최근 사용한 기술을 볼 수 있습니다(UI > 창).",
+		"딜은 하고, 죽지는 말기",
+		"회복: 중요한 HP는 마지막 1뿐",
+		"친절하게 대하기",
+		"필요하면 “/statusoff <이름>”으로 일부 자기 강화 효과(예: Peloton)를 해제할 수 있습니다.",
+		"RSR은 레거시 타입 이동 설정에서 가장 잘 작동합니다.",
+	];
 	private static readonly string[] _baseUsageHintsCN =
 	[
 		"右键点击任意动作、设置或开关，可查看/复制其宏聊天命令。",
@@ -174,7 +220,14 @@ public partial class MainWindow
 			var supporter = _supporters[supporterIndex];
 			return $"Special thanks to supporter: {supporter}!";
 		}
-		if (CNLanguageClient)
+		if (KRLanguageClient)
+		{
+			if (index >= 0 && index < _baseUsageHintsKR.Length)
+			{
+				return _baseUsageHintsKR[index];
+			}
+		}
+		else if (CNLanguageClient)
 		{
 			if (_baseUsageHintsCN != null && _baseUsageHintsCN.Length > 0 && index >= 0 && index < _baseUsageHintsCN.Length)
 			{
@@ -255,7 +308,7 @@ public partial class MainWindow
 			return drewAnything;
 		}
 
-		var hints = CNLanguageClient ? _baseUsageHintsCN : _baseUsageHints;
+		var hints = KRLanguageClient ? _baseUsageHintsKR : CNLanguageClient ? _baseUsageHintsCN : _baseUsageHints;
 		if (hints == null || hints.Length == 0)
 		{
 			return drewAnything;
@@ -290,7 +343,7 @@ public partial class MainWindow
 		}
 
 		if (M3Widgets.Banner("##usage_tip", _cachedTipText ?? string.Empty, M3Severity.Info, FontAwesomeIcon.Lightbulb,
-			CNLanguageClient ? "复制" : "Copy"))
+			KRLanguageClient ? "복사" : CNLanguageClient ? "复制" : "Copy"))
 		{
 			try
 			{
