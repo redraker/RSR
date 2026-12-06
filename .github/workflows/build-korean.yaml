@@ -42,13 +42,3 @@ jobs:
           name: RSR-korean
           path: bin/Release/**
           if-no-files-found: error
-
-      - name: Probe font handling (temporary)
-        shell: pwsh
-        run: |
-          $pkg = Join-Path $env:USERPROFILE ".nuget\packages\rebornmaterial\7.5.8.7"
-          Get-Content (Join-Path $pkg "*.nuspec")
-          Get-ChildItem -Recurse $pkg | Select-Object FullName
-          dotnet tool install -g ilspycmd
-          $dll = (Get-ChildItem -Recurse $pkg -Filter RebornMaterial.dll | Select-Object -First 1).FullName
-          ilspycmd -t RebornMaterial.M3 -r "$env:AppData\XIVLauncher\addon\Hooks\dev" $dll

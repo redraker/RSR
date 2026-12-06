@@ -257,6 +257,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 		}
 
 		M3Window.DefaultDensity = Service.Config.UiCompactLayout ? M3Density.Tight : M3Density.Compact;
+		UI.KoreanFontFix.Apply();
 		M3.BeginFrame();
 		windowSystem.Draw();
 	}

@@ -213,8 +213,8 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 	public JobFilter PvEFilter { get; set; }
 
 	public virtual string SearchingKeys => _searchingKeys ??= Name + " " + Description;
-	public virtual string Name => _ui?.Name ?? string.Empty;
-	public virtual string Description => string.IsNullOrEmpty(_ui?.Description) ? string.Empty : _ui.Description;
+	public virtual string Name => KoreanStrings.Text(_ui?.Name ?? string.Empty);
+	public virtual string Description => string.IsNullOrEmpty(_ui?.Description) ? string.Empty : KoreanStrings.Text(_ui.Description);
 
 	public virtual string Filter => _ui?.Filter ?? string.Empty;
 
