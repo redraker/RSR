@@ -244,7 +244,7 @@ public partial class MainWindow
 
 		if (!string.IsNullOrEmpty(tooltip))
 		{
-			return tooltip;
+			return KoreanStrings.Text(tooltip);
 		}
 
 		var configType = config.GetType();
